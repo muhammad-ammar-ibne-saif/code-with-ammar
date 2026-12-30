@@ -36,7 +36,9 @@ export default function Work() {
             {moreSites.map((item) => (
               <li key={item.name} className="card">
                 <div className="plate" data-reveal="plate" style={{ "--plate": item.color } as CSSProperties}>
-                  <Image className="wide solo" src={item.src} alt={item.alt} sizes="(min-width: 48rem) 26vw, 75vw" />
+                  <div className="depth">
+                    <Image className="wide solo" src={item.src} alt={item.alt} sizes="(min-width: 48rem) 26vw, 75vw" />
+                  </div>
                 </div>
                 <h3>
                   <a href={item.href}>{item.name}</a>

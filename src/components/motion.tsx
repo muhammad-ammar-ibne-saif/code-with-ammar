@@ -49,10 +49,20 @@ export function Motion() {
     );
     const watch = () => document.querySelectorAll("[data-reveal]:not([data-seen])").forEach((el) => observer.observe(el));
     watch();
+
+    // GSAP is large, so it loads after the page is usable.
+    let stop: (() => void) | undefined;
+    let left = false;
+    import("@/motion/scenes").then(({ startScenes }) => {
+      if (!left) stop = startScenes();
+    });
+
     // Project cards come and go with the filter.
     const added = new MutationObserver(watch);
     added.observe(document.body, { childList: true, subtree: true });
     return () => {
+      left = true;
+      stop?.();
       added.disconnect();
       observer.disconnect();
     };

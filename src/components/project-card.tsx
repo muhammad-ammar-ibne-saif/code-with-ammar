@@ -7,6 +7,7 @@ export function Plate({ project, large = false }: { project: Project; large?: bo
   const size = large ? "(min-width: 60rem) 55vw, 80vw" : "(min-width: 60rem) 38vw, 75vw";
   return (
     <div className="plate" data-reveal="plate" style={{ "--plate": project.color } as CSSProperties}>
+      <div className="depth">
       {project.wide && <Image className={project.phone ? "wide" : "wide solo"} src={project.wide.src} alt={project.wide.alt} sizes={size} quality={85} />}
       {project.phone && <Image className="phone" src={project.phone.src} alt={project.phone.alt} sizes="(min-width: 60rem) 15vw, 23vw" />}
       {project.phones && (
@@ -23,6 +24,7 @@ export function Plate({ project, large = false }: { project: Project; large?: bo
           ))}
         </ol>
       )}
+      </div>
     </div>
   );
 }

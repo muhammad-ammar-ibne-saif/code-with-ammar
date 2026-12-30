@@ -5,6 +5,7 @@ import portrait from "@/assets/portrait.webp";
 import { Candlelight } from "@/components/candlelight";
 import { Flame } from "@/components/marks";
 import { ProjectCard } from "@/components/project-card";
+import { ToolBand } from "@/components/tool-band";
 import { Rise } from "@/components/rise";
 import { events } from "@/content/leadership";
 import { projects, services } from "@/content/projects";
@@ -68,6 +69,8 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <ToolBand />
 
       <section aria-labelledby="services" className="bg-(--mist)">
         <div className="wrap py-(--section)">
