@@ -1,0 +1,49 @@
+/* One look throughout: velvet wine for the stage, white for the work, candle saffron for action. */
+:root {
+  --velvet: #2b0d18;
+  --velvet-deep: #1f0811;
+  --velvet-line: #57303f;
+  --ivory: #fbf1e4;
+  --rose-ash: #d3b1ab;
+  --flame: #ffb23e;
+  --pomegranate: #8f1d2c;
+  --white: #ffffff;
+  --mist: #f6f2f4;
+  --ash: #6a4a54;
+  --hair: #e3d9dd;
+
+  --page: var(--white);
+  --text: var(--velvet);
+  --quiet: var(--ash);
+  --line: var(--hair);
+  --action: var(--pomegranate);
+  --on-action: var(--white);
+  --focus: var(--pomegranate);
+  --error: #a3172f;
+
+  --step--1: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
+  --step-0: clamp(1.0625rem, 1.03rem + 0.15vw, 1.15rem);
+  --step-1: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
+  --step-2: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --step-3: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --step-4: clamp(2.5rem, 1.7rem + 3.4vw, 4.75rem);
+
+  --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 4rem);
+  --section: clamp(4.5rem, 3.2rem + 5vw, 8rem);
+  --measure: 80rem;
+  --radius: 0.625rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Any block on velvet takes these roles. */
+.velvet {
+  --page: var(--velvet);
+  --text: var(--ivory);
+  --quiet: var(--rose-ash);
+  --line: var(--velvet-line);
+  --action: var(--flame);
+  --on-action: var(--velvet);
+  --focus: var(--flame);
+  background: var(--page);
+  color: var(--text);
+}
