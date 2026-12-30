@@ -48,6 +48,8 @@ export type Project = {
   role: string;
   stack: string[];
   link?: { href: string; label: string };
+  /** The invitation at the end of the page, and the WhatsApp message it starts. */
+  offer: { ask: string; text: string; message: string };
 };
 
 export const projects: Project[] = [
@@ -70,6 +72,11 @@ export const projects: Project[] = [
     role: "Founder. Rebuilt and expanded the platform",
     stack: ["Next.js", "React", "GraphQL", "Express", "MongoDB", "AWS S3", "Sentry"],
     link: { href: "https://www.techonskills.com", label: "Visit techonskills.com" },
+    offer: {
+      ask: "Want an LMS for your institute?",
+      text: "Courses, attendance, fees, quizzes and certificates in one system, with your name on it.",
+      message: "Hi Ammar, I would like a learning system like TechOnSkills for my institute.",
+    },
   },
   {
     slug: "big-ink-bash",
@@ -90,6 +97,11 @@ export const projects: Project[] = [
     role: "Website design and build, and event marketing",
     stack: ["Wix"],
     link: { href: "https://www.worldtattooevents.com/event/big-ink-bash-2026", label: "See the 2026 event listing" },
+    offer: {
+      ask: "Planning an event of your own?",
+      text: "I can build the website and plan the marketing, so artists, traders and visitors all know where to go.",
+      message: "Hi Ammar, I am planning an event and would like a website and marketing like Big Ink Bash.",
+    },
   },
   {
     slug: "march-bloom-law",
@@ -111,6 +123,11 @@ export const projects: Project[] = [
     role: "Design, build and ongoing care",
     stack: ["Next.js", "TypeScript", "MongoDB", "Resend", "Tailwind CSS", "Framer Motion"],
     link: { href: "https://marchbloomlaw.com", label: "Visit marchbloomlaw.com" },
+    offer: {
+      ask: "Want instant quotes and every lead in one place?",
+      text: "A quote calculator, a private dashboard and email alerts, made for the way your firm works.",
+      message: "Hi Ammar, I would like a quote and lead system like the one for March & Bloom Law.",
+    },
   },
   {
     slug: "l-evate",
@@ -138,6 +155,11 @@ export const projects: Project[] = [
     role: "App and backend",
     stack: ["React Native", "Expo", "Express", "MongoDB", "Claude API", "Socket.io", "Stripe"],
     link: { href: "https://github.com/muhammad-ammar-ibne-saif/levate", label: "See the code on GitHub" },
+    offer: {
+      ask: "Have an app idea?",
+      text: "Tell me what it should do. I can take it from first screens to a working app for iPhone and Android.",
+      message: "Hi Ammar, I have an app idea and saw L-Evate on your portfolio.",
+    },
   },
   {
     slug: "varkaya",
@@ -158,6 +180,11 @@ export const projects: Project[] = [
     role: "Design and build",
     stack: ["Next.js", "Express", "PostgreSQL", "Prisma", "Turborepo", "Docker", "n8n"],
     link: { href: "https://www.varkaya.com", label: "Visit varkaya.com" },
+    offer: {
+      ask: "Want a store that runs in one place?",
+      text: "Shop, orders, stock, finance and customer messages in one system you control.",
+      message: "Hi Ammar, I would like an online store with its own admin panel, like Varkaya.",
+    },
   },
   {
     slug: "comsats-literary-society",
@@ -178,6 +205,11 @@ export const projects: Project[] = [
     role: "Design and build",
     stack: ["Next.js", "React", "MongoDB", "GridFS", "Three.js", "pdf.js"],
     link: { href: "https://www.clslahore.com/magazine", label: "Read the magazine" },
+    offer: {
+      ask: "Want a site your team can edit?",
+      text: "Pages, events, people and media your team can change without calling a developer.",
+      message: "Hi Ammar, I would like a website our team can edit, like the COMSATS Literary Society one.",
+    },
   },
   {
     slug: "cloudrika",
@@ -197,6 +229,11 @@ export const projects: Project[] = [
     role: "Co-founder. Design and build",
     stack: ["Next.js", "GSAP", "Motion", "MongoDB", "Resend"],
     link: { href: "https://www.cloudrika.com", label: "Visit cloudrika.com" },
+    offer: {
+      ask: "Want bookings while your clinic is closed?",
+      text: "A clear website with online booking, made for clinics and other appointment businesses.",
+      message: "Hi Ammar, I would like a booking website like Cloudrika.",
+    },
   },
   {
     slug: "lineup",
@@ -221,6 +258,11 @@ export const projects: Project[] = [
     result: "Built in three phases as a product for several companies. Billing was still to come.",
     role: "Product, design and build",
     stack: ["Next.js", "TypeScript", "MongoDB", "BullMQ", "Twilio", "Vitest"],
+    offer: {
+      ask: "Need a CRM for your sales team?",
+      text: "Lead sharing, reminders and reports, shaped around how your team already sells.",
+      message: "Hi Ammar, I need a CRM or lead system for my sales team, like Lineup.",
+    },
   },
 ];
 

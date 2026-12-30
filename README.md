@@ -18,7 +18,8 @@ Before publishing: `npm run typecheck`, `npm run lint`, `npm run build`, then `n
 | Projects, services, client list | `src/content/projects.ts` |
 | Events, facts and gallery photos | `src/content/leadership.ts` |
 | Tools on the About page | `src/content/tools.ts` |
-| Email, menu, profile links | `src/content/site.ts` |
+| Free website check questions and fixes | `src/content/check.ts` |
+| Email, WhatsApp number, menu, profile links | `src/content/site.ts` |
 | Colours and type sizes | `src/styles/tokens.css` |
 | Logo and portrait files | `brand/` |
 

@@ -6,7 +6,9 @@ import type { CSSProperties } from "react";
 import { Flame } from "@/components/marks";
 import { Plate } from "@/components/project-card";
 import { Rise } from "@/components/rise";
+import { WhatsAppIcon } from "@/components/whatsapp";
 import { projects } from "@/content/projects";
+import { whatsapp } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -109,6 +111,24 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </ol>
         )}
+      </section>
+
+      <section aria-labelledby="offer" className="offer">
+        <div className="wrap" data-reveal="group">
+          <h2 id="offer" className="text-step-3">
+            {project.offer.ask}
+          </h2>
+          <p className="max-w-[36rem] text-step-1 leading-normal">{project.offer.text}</p>
+          <div className="flex flex-wrap gap-4">
+            <Link className="button" href="/contact">
+              Book now
+            </Link>
+            <a className="button ghost" href={whatsapp(project.offer.message)} target="_blank" rel="noopener">
+              <WhatsAppIcon className="mr-2.5 size-5" />
+              Contact now
+            </a>
+          </div>
+        </div>
       </section>
 
       <div className="border-t border-(--line)">

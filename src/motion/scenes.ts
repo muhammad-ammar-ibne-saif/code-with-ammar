@@ -7,11 +7,24 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 /** The flame grows over the hero until it fills the screen, then the work slides over it. */
 function heroFlame() {
   const track = document.querySelector<HTMLElement>(".hero-track");
-  if (!track) return;
+  const stage = track?.querySelector<HTMLElement>(".hero-stage");
+  if (!track || !stage) return;
+
+  // On a phone the hero is taller than the screen, so it stops when its end is reached,
+  // just above the bottom menu, rather than at its top.
+  const stick = () => {
+    const menu = document.querySelector<HTMLElement>(".menu");
+    const below = menu && getComputedStyle(menu).position === "fixed" ? menu.offsetHeight : 0;
+    return Math.min(76, innerHeight - below - stage.offsetHeight);
+  };
+  const place = () => track.style.setProperty("--stick", `${stick()}px`);
+  place();
+  ScrollTrigger.addEventListener("refreshInit", place);
+
   gsap
     .timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: track, start: "top 76px", end: "bottom bottom", scrub: 0.5 },
+      scrollTrigger: { trigger: track, start: () => `top ${stick()}px`, end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true },
     })
     .to(".hero-copy", { yPercent: -14, duration: 0.3 }, 0)
     // The headline only fades, so screen readers keep it. The links are fully hidden, so nobody tabs to them unseen.
@@ -21,6 +34,8 @@ function heroFlame() {
     .to(".figure", { yPercent: 45, autoAlpha: 0, duration: 0.18, ease: "power1.in" }, 0.45)
     .fromTo(".burst svg", { scale: 0 }, { scale: 1, duration: 0.6, ease: "power2.in" }, 0.08)
     .fromTo(".burst span", { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.18, stagger: 0.07, ease: "power2.out" }, 0.6);
+
+  return () => ScrollTrigger.removeEventListener("refreshInit", place);
 }
 
 /** Pictures drift a little slower than the page, which gives the plates depth. */
@@ -44,8 +59,9 @@ function headings() {
     SplitText.create(heading, {
       type: "words",
       mask: "words",
+      wordsClass: "word",
       onSplit: (split) =>
-        gsap.from(split.words, { yPercent: 110, rotate: 3, duration: 0.9, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: heading, start: "top 88%", once: true } }),
+        gsap.from(split.words, { yPercent: 110, rotate: 3, duration: 0.9, ease: "expo.out", stagger: 0.06, onComplete: () => split.revert(), scrollTrigger: { trigger: heading, start: "top 88%", once: true } }),
     });
   });
 }
@@ -135,7 +151,9 @@ export function startScenes() {
   const media = gsap.matchMedia();
   const motion = "(prefers-reduced-motion: no-preference)";
   // Created in page order, so trigger positions are measured in page order.
-  media.add(`${motion} and (min-width: 60rem)`, heroFlame);
+  // The takeover adds scroll distance, so it only switches on while the visitor is still at the top.
+  if (scrollY < 80) document.documentElement.dataset.scenes = "";
+  if ("scenes" in document.documentElement.dataset) media.add(motion, heroFlame);
   media.add(motion, () => {
     depth();
     toolBand();
@@ -144,5 +162,8 @@ export function startScenes() {
   });
   media.add(`${motion} and (hover: hover) and (pointer: fine)`, pointer);
   document.fonts.ready.then(() => ScrollTrigger.refresh());
-  return () => media.revert();
+  return () => {
+    media.revert();
+    delete document.documentElement.dataset.scenes;
+  };
 }

@@ -5,6 +5,7 @@ import portrait from "@/assets/portrait.webp";
 import { Candlelight } from "@/components/candlelight";
 import { Flame } from "@/components/marks";
 import { ProjectCard } from "@/components/project-card";
+import { SiteCheck } from "@/components/site-check";
 import { ToolBand } from "@/components/tool-band";
 import { Rise } from "@/components/rise";
 import { events } from "@/content/leadership";
@@ -86,6 +87,19 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="check" aria-labelledby="check-title" className="offer">
+        <div className="wrap check">
+          <div className="grid content-start gap-5" data-reveal="group">
+            <h2 id="check-title" className="text-step-3">
+              Is your website winning you work?
+            </h2>
+            <p className="max-w-[30rem] text-step-1 leading-normal">Take the free one-minute check. Six quick questions, then a score and the fixes to start with.</p>
+            <p>No email needed. Your answers stay on this page unless you choose to send them to me.</p>
+          </div>
+          <SiteCheck />
         </div>
       </section>
 

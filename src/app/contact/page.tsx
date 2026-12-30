@@ -3,7 +3,8 @@ import { Calendar } from "@/components/calendar";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
 import { Rise } from "@/components/rise";
-import { calLink, site } from "@/content/site";
+import { WhatsAppIcon } from "@/components/whatsapp";
+import { calLink, phone, site, whatsapp } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -45,6 +46,15 @@ export default function Contact() {
                 {site.email}
               </a>
               <CopyEmail email={site.email} />
+            </p>
+          </div>
+          <div>
+            <h2 className="text-step-1">WhatsApp</h2>
+            <p className="mt-2">
+              <a className="link inline-flex items-center gap-2.5 py-2" href={whatsapp("Hi Ammar, I would like to talk about a project.")} target="_blank" rel="noopener">
+                <WhatsAppIcon className="size-5" />
+                {phone.shown}
+              </a>
             </p>
           </div>
           <div>

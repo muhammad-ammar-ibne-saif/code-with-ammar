@@ -13,6 +13,10 @@ export const site = {
 /** Your Cal.com booking link, such as "ammar/30min". Set NEXT_PUBLIC_CAL_LINK to turn the calendar on. */
 export const calLink = process.env.NEXT_PUBLIC_CAL_LINK ?? "";
 
+/** Opens a WhatsApp chat with the message already written. */
+export const phone = { shown: "+92 324 0631513", digits: "923240631513" };
+export const whatsapp = (message: string) => `https://wa.me/${phone.digits}?text=${encodeURIComponent(message)}`;
+
 export const nav = [
   { href: "/work", label: "Work" },
   { href: "/leadership", label: "Leadership" },

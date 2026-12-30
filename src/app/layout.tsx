@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { FlameCurtain } from "@/components/flame-curtain";
 import { Footer } from "@/components/footer";
 import { Motion, motionScript } from "@/components/motion";
 import { Menu } from "@/components/menu";
+import { WhatsAppButton } from "@/components/whatsapp";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 import logo from "../../brand/logo-portrait.svg";
@@ -44,6 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <WhatsAppButton />
+        <FlameCurtain />
       </body>
     </html>
   );

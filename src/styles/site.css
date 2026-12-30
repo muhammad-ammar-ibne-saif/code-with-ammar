@@ -42,15 +42,22 @@
   /* Hero: candlelight follows the pointer across the stage */
   .hero-stage { position: relative; isolation: isolate; overflow: hidden; }
   .hero-stage::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 60rem; height: 60rem; margin: -30rem 0 0 -30rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 178 62 / 0.17), rgb(255 178 62 / 0)); transform: translate(var(--lx, 72vw), var(--ly, 24rem)); transition: transform 700ms var(--ease); }
+  /* Flame takeover: only once its script is running, see heroFlame in src/motion/scenes.ts */
   .burst { display: none; }
+  [data-scenes] {
+    .hero-track::after { content: ""; display: block; height: 95svh; }
+    .hero-stage { position: sticky; top: var(--stick, 4.75rem); }
+    .burst { position: absolute; inset: auto 0 0; height: 100svh; z-index: 3; display: grid; place-items: center; overflow: hidden; pointer-events: none; color: var(--velvet); }
+    .figure { z-index: 4; }
+  }
+  .burst svg { position: absolute; left: 50%; top: 50%; width: 230vmax; height: auto; margin: -190vmax 0 0 -115vmax; color: var(--flame); transform: scale(0); transform-origin: 50% 63%; }
+  .burst p { position: relative; display: grid; font-family: var(--font-headline), sans-serif; font-size: min(12.5vw, 9rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; text-align: center; }
+  .burst span { visibility: hidden; }
   @media (min-width: 60rem) {
-    [data-motion] .hero-track { height: calc(min(100svh - 4.75rem, 56rem) + 110svh); }
-    [data-motion] .hero-stage { position: sticky; top: 4.75rem; }
-    [data-motion] .burst { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; overflow: hidden; pointer-events: none; color: var(--velvet); }
-    .burst svg { position: absolute; left: 50%; top: 50%; width: 230vmax; height: auto; margin: -190vmax 0 0 -115vmax; color: var(--flame); transform: scale(0); transform-origin: 62% 62%; }
-    .burst p { position: relative; display: grid; font-family: var(--font-headline), sans-serif; font-size: min(9vw, 9rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; text-align: center; }
-    .burst span { visibility: hidden; }
-    [data-motion] .figure { z-index: 4; }
+    [data-scenes] .hero-track::after { height: 110svh; }
+    [data-scenes] .burst { inset: 0; height: auto; }
+    .burst svg { transform-origin: 62% 62%; }
+    .burst p { font-size: min(9vw, 9rem); }
   }
   .hero { display: grid; gap: 2.5rem; align-items: end; padding-top: 2rem; }
   .hero h1 { font-size: var(--step-4); }
@@ -115,6 +122,40 @@
   .band-rows span:nth-child(even) { color: var(--flame); }
   .band-rows p:last-child span:nth-child(even) { color: var(--ivory); }
   .band-rows p:last-child span:nth-child(odd) { color: var(--rose-ash); }
+
+  /* Room for the tails of g, y and p while a heading slides in */
+  .word-mask { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+  /* WhatsApp, always in reach */
+  .chat { position: fixed; right: clamp(1rem, 2vw, 1.75rem); bottom: clamp(1rem, 2vw, 1.75rem); z-index: 25; display: flex; align-items: center; height: 3.5rem; min-width: 3.5rem; padding: 0 1rem; border-radius: 1.75rem; background: #128043; color: var(--white); font-weight: 600; box-shadow: 0 8px 22px -8px rgb(20 4 10 / 0.55); transition: background-color 160ms; }
+  .chat:hover { background: #0e6a37; }
+  .chat svg { flex: none; width: 1.5rem; height: 1.5rem; }
+  .chat span { display: grid; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 420ms var(--ease), margin 420ms var(--ease), opacity 240ms; }
+  @media (hover: hover) { .chat:hover span { max-width: 11rem; margin-left: 0.6rem; opacity: 1; } }
+  .chat:focus-visible { outline-color: var(--velvet); box-shadow: 0 0 0 3px var(--white); }
+  @media (max-width: 47.99rem) { .chat { bottom: calc(4.95rem + env(safe-area-inset-bottom)); } }
+
+  /* Invitations on the flame colour */
+  .offer { --action: var(--velvet); --on-action: var(--ivory); --focus: var(--velvet); background: var(--flame); color: var(--velvet); padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6rem); }
+  .offer > .wrap:not(.check) { display: grid; gap: 1.5rem; justify-items: start; }
+  .button.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .button.ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+  /* Free website check */
+  .check { display: grid; gap: 2.5rem; }
+  .check-card { background: var(--white); color: var(--velvet); border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2.25rem); }
+  .check-row { display: grid; gap: 0.6rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+  .check-row legend { float: left; width: 100%; font-weight: 500; line-height: 1.35; }
+  .check-options { display: flex; gap: 0.5rem; }
+  .check-options label { position: relative; cursor: pointer; }
+  .check-options input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .check-options span { display: grid; place-items: center; min-width: 4.25rem; min-height: 2.75rem; border: 1px solid #8d727b; border-radius: var(--radius); font-weight: 600; transition: background-color 160ms, color 160ms; }
+  .check-options label:hover span { background: var(--mist); }
+  .check-options input:checked + span { background: var(--velvet); border-color: var(--velvet); color: var(--ivory); }
+  .check-options input:focus-visible + span { outline: 3px solid var(--pomegranate); outline-offset: 2px; }
+  .check-score { font-family: var(--font-headline), sans-serif; font-size: var(--step-1); font-weight: 600; color: var(--pomegranate); }
+  @media (min-width: 40rem) { .check-row { grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; } .check-row legend { float: left; } }
+  @media (min-width: 60rem) { .check { grid-template-columns: 5fr 7fr; gap: 4rem; } }
 
   /* Services */
   .service { display: grid; gap: 0.75rem 3rem; padding-block: clamp(1.5rem, 2.4vw, 2.25rem); border-top: 1px solid var(--line); }
@@ -183,6 +224,11 @@
   .copy { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius); border: 1px solid var(--line); cursor: pointer; transition: background-color 160ms; }
   .copy:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
   .copy svg { width: 1.2rem; height: 1.2rem; }
+
+  /* Fire that sweeps up the screen between pages */
+  .curtain { position: fixed; inset: 0; z-index: 60; overflow: hidden; visibility: hidden; pointer-events: none; }
+  .curtain svg { position: absolute; left: -2%; top: 100%; width: 104%; height: 230%; }
+  .curtain img { position: absolute; left: 50%; top: 50%; width: 8.5rem; height: 8.5rem; margin: -4.25rem 0 0 -4.25rem; padding: 0.9rem 0.9rem 0; border-radius: 1.75rem; background: var(--velvet); opacity: 0; }
 
   .foot { --page: var(--velvet-deep); }
   .foot-row { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 2rem + 1.5vw, 3.5rem); }
