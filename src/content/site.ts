@@ -1,5 +1,8 @@
+// On Vercel this is the live address, and it becomes your own domain once that is connected.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "code-with-ammar.com";
+
 export const site = {
-  url: "https://code-with-ammar.com",
+  url: `https://${host}`,
   name: "Muhammad Ammar Ibne Saif",
   email: "ammaribnesaif@gmail.com",
   title: "Ammar Ibne Saif, full-stack software engineer",
