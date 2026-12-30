@@ -9,6 +9,12 @@
 
 @layer components {
   .wrap { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+  .pane { overflow: hidden; border-radius: var(--radius); }
+  .tools > div { display: grid; gap: 0.9rem 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .tools ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tools li { padding: 0.35rem 0.85rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); transition: background-color 200ms, color 200ms; }
+  .tools li:hover { background: var(--velvet); color: var(--ivory); }
+  @media (min-width: 60rem) { .tools > div { grid-template-columns: 4fr 8fr; align-items: baseline; } }
   .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 160ms; }
   .link:hover { text-decoration-color: currentColor; }
   .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.6rem 1.6rem; border-radius: var(--radius); background: var(--action); color: var(--on-action); font-weight: 600; cursor: pointer; transition: background-color 160ms, transform 120ms; }
@@ -20,7 +26,8 @@
   .bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); }
   .bar-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-family: var(--font-headline), sans-serif; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
-  .brand svg { width: 1.75rem; height: 1.75rem; color: var(--flame); }
+  .brand img { width: 2.6rem; height: auto; transition: transform 420ms var(--ease); }
+  .brand:hover img { transform: rotate(-6deg) scale(1.06); }
   .menu { display: flex; align-items: center; gap: clamp(0.25rem, 1.6vw, 1.75rem); }
   .menu a { position: relative; display: grid; place-items: center; min-height: 2.75rem; padding-inline: 0.5rem; font-weight: 500; color: var(--quiet); transition: color 160ms; }
   .menu a:hover, .menu a[aria-current] { color: var(--text); }
@@ -60,7 +67,7 @@
 
   /* Pictures of the work, set on the project's own colour */
   .plate { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--plate); aspect-ratio: 16 / 11; }
-  .plate .wide { position: absolute; left: 7%; top: 12%; width: 78%; height: auto; border-radius: 0.5rem; }
+  .plate .wide { transition: transform 480ms var(--ease); position: absolute; left: 7%; top: 12%; width: 78%; height: auto; border-radius: 0.5rem; }
   .plate .solo { left: 8%; width: 84%; }
   .plate .phone { position: absolute; right: 6%; bottom: -8%; width: 23%; height: auto; border-radius: clamp(0.5rem, 1.2vw, 1.1rem); outline: clamp(3px, 0.45vw, 6px) solid var(--plate); transition: transform 480ms var(--ease); }
   .plate .trio { position: absolute; inset: 11% 9% auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%; }
@@ -75,6 +82,7 @@
   .card a { text-decoration: none; }
   .card h3 a::after { content: ""; position: absolute; inset: 0; }
   .card { position: relative; }
+  .card:hover .plate .wide { transform: scale(1.03); }
   .card:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
   .card:hover .plate .phone, .card:hover .plate .trio img:nth-child(2) { transform: translateY(-5%); }
   .cards { display: grid; gap: clamp(3rem, 2rem + 3vw, 5rem) clamp(1.5rem, 3vw, 3rem); }
@@ -162,6 +170,54 @@
   body:has(#write) .foot .ask { display: none; }
 }
 
+/*
+ * Motion. Page tops play on load with CSS alone. The rest waits for data-seen,
+ * and only starts hidden while <html data-motion> is set.
+ */
+.rise { display: inline-block; overflow: clip; overflow-clip-margin: 0.2em; vertical-align: bottom; }
+.rise > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span { animation: rise 900ms var(--ease) backwards; }
+  .top p, .top .button, .top dl, .hero-copy > p, .hero-copy > div { animation: arrive 800ms var(--ease) 380ms backwards; }
+  .hero-copy > div { animation-delay: 500ms; }
+  .figure > div { animation: stand 1100ms var(--ease) 120ms backwards; }
+  .figure { animation: kindle 1000ms var(--ease) backwards; }
+}
+[data-motion] {
+  [data-reveal="up"], [data-reveal="group"] > * { transition: opacity 700ms var(--ease), translate 800ms var(--ease); }
+  [data-reveal="up"]:not([data-seen]), [data-reveal="group"]:not([data-seen]) > * { opacity: 0; translate: 0 1.75rem; }
+  [data-reveal="group"] > :nth-child(2) { transition-delay: 70ms; }
+  [data-reveal="group"] > :nth-child(3) { transition-delay: 140ms; }
+  [data-reveal="group"] > :nth-child(4) { transition-delay: 210ms; }
+  [data-reveal="group"] > :nth-child(5) { transition-delay: 280ms; }
+  [data-reveal="group"] > :nth-child(n + 6) { transition-delay: 340ms; }
+
+  [data-reveal="wipe"] > img { transition: clip-path 1100ms var(--ease), scale 1500ms var(--ease); clip-path: inset(0); }
+  [data-reveal="wipe"]:not([data-seen]) > img { clip-path: inset(0 100% 0 0); scale: 1.14; }
+  .event:nth-child(even) [data-reveal="wipe"]:not([data-seen]) > img { clip-path: inset(0 0 0 100%); }
+
+  [data-reveal="plate"] { transition: clip-path 1000ms var(--ease); clip-path: inset(0 round var(--radius)); }
+  [data-reveal="plate"]:not([data-seen]) { clip-path: inset(100% 0 0 0 round var(--radius)); }
+  [data-reveal="plate"] :is(.wide, .trio img, li) { transition: translate 1100ms var(--ease) 180ms, transform 480ms var(--ease); }
+  [data-reveal="plate"]:not([data-seen]) :is(.wide, .trio img, li) { translate: 0 28%; }
+  [data-reveal="plate"] .phone { transition: translate 1100ms var(--ease) 380ms, transform 480ms var(--ease); }
+  [data-reveal="plate"]:not([data-seen]) .phone { translate: 0 60%; }
+
+  [data-reveal="row"] { border-top-color: transparent; background: linear-gradient(var(--line), var(--line)) no-repeat 0 0 / 100% 1px; transition: background-size 1000ms var(--ease); }
+  [data-reveal="row"] > * { transition: opacity 700ms var(--ease) 120ms, translate 800ms var(--ease) 120ms; }
+  [data-reveal="row"]:not([data-seen]) { background-size: 0 1px; }
+  [data-reveal="row"]:not([data-seen]) > * { opacity: 0; translate: 0 1.25rem; }
+
+  .drawing .stroke { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1500ms cubic-bezier(0.5, 0, 0.2, 1); }
+  .drawing:not([data-seen]) .stroke { stroke-dashoffset: 1; }
+  .drawing .ink { transition: opacity 900ms ease 1500ms; }
+  .drawing:not([data-seen]) .ink { opacity: 0; }
+}
+
+@keyframes rise { from { transform: translateY(115%) rotate(4deg); } }
+@keyframes arrive { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes stand { from { transform: translateY(16%); } }
+@keyframes kindle { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes sway { from { transform: rotate(-1.1deg) scaleY(0.99); } to { transform: rotate(1.3deg) scaleY(1.012); } }
 @keyframes loop { to { transform: translateX(-50%); } }
 

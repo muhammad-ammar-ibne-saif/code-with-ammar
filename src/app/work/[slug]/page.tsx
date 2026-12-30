@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { Flame } from "@/components/marks";
 import { Plate } from "@/components/project-card";
+import { Rise } from "@/components/rise";
 import { projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +34,9 @@ export default async function ProjectPage({ params }: Props) {
     <article>
       <div className="velvet">
         <div className="wrap top grid justify-items-start gap-6">
-          <h1>{project.name}</h1>
+          <h1>
+            <Rise text={project.name} />
+          </h1>
           <p>{project.summary}</p>
           {project.link && (
             <a className="button" href={project.link.href}>
@@ -45,13 +48,13 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="wrap grid gap-14 py-(--section) lg:grid-cols-[7fr_4fr] lg:gap-24">
         <div className="grid gap-12">
-          <section className="grid gap-4">
+          <section className="grid gap-4" data-reveal="up">
             <h2 className="text-step-2">The need</h2>
             <p>{project.need}</p>
           </section>
-          <section className="grid gap-5">
+          <section className="grid gap-5" data-reveal="up">
             <h2 className="text-step-2">What I built</h2>
-            <ul className="checks">
+            <ul className="checks" data-reveal="group">
               {project.built.map((item) => (
                 <li key={item}>
                   <Flame />
@@ -60,12 +63,12 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
           </section>
-          <section className="grid gap-4">
+          <section className="grid gap-4" data-reveal="up">
             <h2 className="text-step-2">Where it stands</h2>
             <p>{project.result}</p>
           </section>
         </div>
-        <dl className="grid content-start gap-7">
+        <dl className="grid content-start gap-7" data-reveal="group">
           <div>
             <dt className="font-semibold">My part</dt>
             <dd className="text-(--quiet)">{project.role}</dd>
@@ -86,8 +89,8 @@ export default async function ProjectPage({ params }: Props) {
         {project.extra && <Image className="frame border border-(--line)" src={project.extra.src} alt={project.extra.alt} sizes="90vw" quality={85} />}
         {project.phones && (
           <>
-            <div className="rounded-(--radius) bg-(--plate) p-[6%]" style={{ "--plate": project.color } as CSSProperties}>
-              <div className="phones">
+            <div className="rounded-(--radius) bg-(--plate) p-[6%]" data-reveal="plate" style={{ "--plate": project.color } as CSSProperties}>
+              <div className="phones" data-reveal="group">
                 {project.phones.map((shot) => (
                   <Image key={shot.alt} src={shot.src} alt={shot.alt} sizes="(min-width: 48rem) 26vw, 42vw" quality={85} />
                 ))}
@@ -97,7 +100,7 @@ export default async function ProjectPage({ params }: Props) {
           </>
         )}
         {project.steps && (
-          <ol className="steps">
+          <ol className="steps" data-reveal="group">
             {project.steps.map((step) => (
               <li key={step.name}>
                 <b>{step.name}</b>

@@ -1,14 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CopyEmail } from "@/components/copy-email";
+import { PortraitDrawing } from "@/components/portrait-drawing";
 import { profiles, site } from "@/content/site";
-import sketch from "../../brand/portrait-sketch-night.svg";
 
 export function Footer() {
   return (
     <footer className="velvet foot">
       <div className="wrap grid items-end gap-12 pt-(--section) lg:grid-cols-[7fr_4fr]">
-        <div className="grid justify-items-start gap-8 pb-10 lg:pb-(--section)">
+        <div className="grid justify-items-start gap-8 pb-10 lg:pb-(--section)" data-reveal="group">
           <h2 className="ask text-step-3">Have a project in mind?</h2>
           <p className="ask max-w-[32rem] text-step-1 leading-normal">Tell me what your business needs to run better. A few sentences are enough to start.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -32,7 +31,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <Image src={sketch} alt="Line drawing of Ammar with candlelight in one lens" unoptimized className="mx-auto h-auto w-full max-w-76" />
+        <PortraitDrawing className="mx-auto h-auto w-full max-w-76" />
       </div>
     </footer>
   );

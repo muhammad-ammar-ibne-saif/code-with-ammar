@@ -5,6 +5,7 @@ import portrait from "@/assets/portrait.webp";
 import { Candlelight } from "@/components/candlelight";
 import { Flame } from "@/components/marks";
 import { ProjectCard } from "@/components/project-card";
+import { Rise } from "@/components/rise";
 import { events } from "@/content/leadership";
 import { projects, services } from "@/content/projects";
 import { profiles, site } from "@/content/site";
@@ -28,7 +29,9 @@ export default function Home() {
       <Candlelight>
         <div className="wrap hero">
           <div className="hero-copy">
-            <h1>Full-stack engineer for the systems businesses run on</h1>
+            <h1>
+              <Rise text="Full-stack engineer for the systems businesses run on" />
+            </h1>
             <p>I&apos;m Ammar Ibne Saif. I design and build websites, business systems, mobile apps and automation, from first sketch to live product.</p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <Link className="button" href="/contact">
@@ -49,7 +52,7 @@ export default function Home() {
       </Candlelight>
 
       <section aria-labelledby="selected" className="wrap py-(--section)">
-        <div className="mb-12 flex flex-wrap items-baseline justify-between gap-4">
+        <div className="mb-12 flex flex-wrap items-baseline justify-between gap-4" data-reveal="up">
           <h2 id="selected" className="text-step-3">
             Selected work
           </h2>
@@ -68,12 +71,12 @@ export default function Home() {
 
       <section aria-labelledby="services" className="bg-(--mist)">
         <div className="wrap py-(--section)">
-          <h2 id="services" className="mb-10 text-step-3">
+          <h2 id="services" className="mb-10 text-step-3" data-reveal="up">
             What I build
           </h2>
           <ul>
             {services.map((service) => (
-              <li key={service.name} className="service">
+              <li key={service.name} className="service" data-reveal="row">
                 <h3 className="text-step-2">{service.name}</h3>
                 <p>{service.text}</p>
                 <p className="text-(--quiet)">{service.tools}</p>
@@ -84,8 +87,10 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="lead" className="wrap grid items-center gap-10 py-(--section) lg:grid-cols-[7fr_5fr] lg:gap-16">
-        <Image src={events[0].photo.src} alt={events[0].photo.alt} className="frame max-h-136 object-cover" sizes="(min-width: 60rem) 50vw, 90vw" />
-        <div className="grid justify-items-start gap-5">
+        <div className="pane" data-reveal="wipe">
+          <Image src={events[0].photo.src} alt={events[0].photo.alt} className="frame max-h-136 object-cover" sizes="(min-width: 60rem) 50vw, 90vw" />
+        </div>
+        <div className="grid justify-items-start gap-5" data-reveal="group">
           <h2 id="lead" className="text-step-3">
             I lead teams, too
           </h2>

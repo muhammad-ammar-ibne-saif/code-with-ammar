@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Calendar } from "@/components/calendar";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
+import { Rise } from "@/components/rise";
 import { calLink, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,9 @@ export default function Contact() {
     <>
       <div className="velvet">
         <div className="wrap top grid gap-6">
-          <h1>Let&apos;s talk about your project</h1>
+          <h1>
+            <Rise text="Let's talk about your project" />
+          </h1>
           <p>{calLink ? "Pick a time that suits you, or send a message and I will reply by email." : "Send a message with a few details, and add a time if you would like a call."}</p>
         </div>
       </div>
@@ -34,7 +37,7 @@ export default function Contact() {
           </h2>
           <ContactForm askForTime={!calLink} />
         </section>
-        <aside className="grid content-start gap-8">
+        <aside className="grid content-start gap-8" data-reveal="group">
           <div>
             <h2 className="text-step-1">Email</h2>
             <p className="mt-2 flex items-center gap-3">

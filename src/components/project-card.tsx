@@ -6,7 +6,7 @@ import type { Project } from "@/content/projects";
 export function Plate({ project, large = false }: { project: Project; large?: boolean }) {
   const size = large ? "(min-width: 60rem) 55vw, 80vw" : "(min-width: 60rem) 38vw, 75vw";
   return (
-    <div className="plate" style={{ "--plate": project.color } as CSSProperties}>
+    <div className="plate" data-reveal="plate" style={{ "--plate": project.color } as CSSProperties}>
       {project.wide && <Image className={project.phone ? "wide" : "wide solo"} src={project.wide.src} alt={project.wide.alt} sizes={size} quality={85} />}
       {project.phone && <Image className="phone" src={project.phone.src} alt={project.phone.alt} sizes="(min-width: 60rem) 15vw, 23vw" />}
       {project.phones && (
@@ -31,11 +31,11 @@ export function ProjectCard({ project, large }: { project: Project; large?: bool
   return (
     <article className="card">
       <Plate project={project} large={large} />
-      <h3>
+      <h3 data-reveal="up">
         <Link href={`/work/${project.slug}`}>{project.name}</Link>
       </h3>
-      <p className="max-w-[34rem]">{project.summary}</p>
-      <p className="text-step--1 text-(--quiet)">{project.stack.slice(0, 5).join(", ")}</p>
+      <p className="max-w-[34rem]" data-reveal="up">{project.summary}</p>
+      <p className="text-step--1 text-(--quiet)" data-reveal="up">{project.stack.slice(0, 5).join(", ")}</p>
     </article>
   );
 }

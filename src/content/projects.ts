@@ -230,12 +230,12 @@ export const services: { name: Kind; text: string; tools: string }[] = [
   {
     name: "Websites",
     text: "Fast sites that explain a business and bring in enquiries.",
-    tools: "Next.js, React, TypeScript, Tailwind CSS, GSAP, WordPress, Wix",
+    tools: "Next.js, React, TypeScript, WordPress, Shopify, Wix, Framer, Squarespace",
   },
   {
     name: "Business systems",
     text: "Accounts, dashboards, payments and data, built to run the daily work.",
-    tools: "Node.js, Express, GraphQL, MongoDB, PostgreSQL, Prisma, Docker",
+    tools: "Node.js, Express, REST APIs, GraphQL, MongoDB, PostgreSQL, Power BI",
   },
   {
     name: "Mobile apps",
@@ -245,7 +245,7 @@ export const services: { name: Kind; text: string; tools: string }[] = [
   {
     name: "Automation and AI",
     text: "Workflows that take over repeat tasks, and AI helpers that answer from real information.",
-    tools: "n8n, Claude API, Python, webhooks",
+    tools: "GoHighLevel, n8n, Claude API, Python, webhooks",
   },
 ];
 

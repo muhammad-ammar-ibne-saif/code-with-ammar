@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ProjectCard } from "@/components/project-card";
+import { Rise } from "@/components/rise";
 import { WorkList } from "@/components/work-list";
 import { kinds, moreSites, moreWork, projects } from "@/content/projects";
 
@@ -16,7 +17,9 @@ export default function Work() {
     <>
       <div className="velvet">
         <div className="wrap top grid gap-6">
-          <h1>Work</h1>
+          <h1>
+            <Rise text="Work" />
+          </h1>
           <p>Eight projects in detail. Each one explains what was needed, what I built and what it runs on.</p>
         </div>
       </div>
@@ -26,13 +29,13 @@ export default function Work() {
       </div>
       <section aria-labelledby="more" className="bg-(--mist)">
         <div className="wrap py-(--section)">
-          <h2 id="more" className="mb-8 text-step-2">
+          <h2 id="more" className="mb-8 text-step-2" data-reveal="up">
             More sites I have worked on
           </h2>
           <ul className="mb-12 grid gap-x-8 gap-y-10 md:grid-cols-3">
             {moreSites.map((item) => (
               <li key={item.name} className="card">
-                <div className="plate" style={{ "--plate": item.color } as CSSProperties}>
+                <div className="plate" data-reveal="plate" style={{ "--plate": item.color } as CSSProperties}>
                   <Image className="wide solo" src={item.src} alt={item.alt} sizes="(min-width: 48rem) 26vw, 75vw" />
                 </div>
                 <h3>
@@ -42,7 +45,7 @@ export default function Work() {
               </li>
             ))}
           </ul>
-          <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3" data-reveal="group">
             {moreWork.map((item) => (
               <li key={item.name} className="py-3">
                 <a className="link font-semibold" href={item.href}>
